@@ -15,11 +15,15 @@ Current maintainers:
 Version: v0.3.0
 """
 
+# Standard library imports
+import sys
+
 # Third party imports
 import typer
 
 # PepDocs imports
 import pepdocs
+from pepdocs._render import render_to_terminal
 from pepdocs.config import pepdocs as CFG
 
 
@@ -69,4 +73,8 @@ def get_pep_cli(
                 path.write_text(pep_text)
                 typer.secho(f"Wrote to {path}", fg=typer.colors.GREEN)
             elif print:
-                typer.echo(pep_text)
+                # Use rich rendering if output is to a terminal
+                if sys.stdout.isatty():
+                    render_to_terminal(pep_text, is_markdown=markdown)
+                else:
+                    typer.echo(pep_text)

@@ -36,7 +36,8 @@ def download_pep(pep_number: int, use_cache: bool = True) -> pathlib.Path:
     # Download PEP from available URLs
     for format in CFG.url.pep.entry_keys:
         pep_url = CFG.url.pep.replace(format, pep_number=pep_number)
-        if pep_request := requests.get(pep_url):
+        pep_request = requests.get(pep_url)
+        if pep_request.ok:
             pep_path.parent.mkdir(parents=True, exist_ok=True)
             pep_path.write_text(pep_request.text)
             return pep_path

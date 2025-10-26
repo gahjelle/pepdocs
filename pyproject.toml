@@ -28,7 +28,7 @@ keywords = "pep"
 
 # Requirements
 requires-python = ">=3.8"
-requires        = ["pyconfs[toml]", "requests", "rst-to-myst", "typer"]
+requires        = ["pyconfs[toml]", "requests", "rich", "rst-to-myst", "typer"]
 
 
 [tool.flit.scripts]
